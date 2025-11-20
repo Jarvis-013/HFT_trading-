@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors defined as space-separated RGB values for opacity support */
+  --primary-color: 82 111 255;
+  --primary-hue: 230;
+  --primary-color-hover: 102 131 255;
+  --background-secondary: 16 17 20;
+  --background-tertiary: 24 24 26;
+  --primary-stroke: 34 36 45;
+  --secondary-stroke: 50 53 66;
+  --border-subtle: 40 40 45;
+  /* Slightly increased contrast from 31 31 35 */
+  --text-primary: 252 252 252;
+  --text-secondary: 200 201 209;
+  --text-tertiary: 130 133 150;
+  /* Slightly increased contrast from 119 122 140 */
+  --translation-text-color: 242 195 102;
+  --increase: 47 227 172;
+  --decrease: 236 57 122;
+  --increase-hover: 91 231 189;
+  --decrease-hover: 248 100 154;
+  --chart-up: 11 153 129;
+  --chart-down: 242 53 70;
+  --primary-green: 18 175 128;
+  --primary-yellow: 220 193 60;
+  --primary-orange: 226 124 77;
+  --primary-orange-hover: 238 146 103;
+  --primary-red: 242 84 97;
+  --primary-light-blue: 82 197 255;
+  --background: #06070B;
+  --foreground: #fcfcfc;
+  --font-ibm-plex-sans: "IBM Plex Sans", sans-serif;
+  --vh: 1vh;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #06070b;
+    --foreground: #fcfcfc;
+  }
+}
+
+html {
+  height: -webkit-fill-available;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  font-family: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  html,
+  body {
+    overscroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: var(--font-ibm-plex-sans);
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  transition: font-family .2s ease-in-out;
+  overflow-x: hidden;
+  margin: 0;
+  line-height: inherit;
+}
+
+/* Reset & Normalize */
+*,
+:after,
+:before {
+  box-sizing: border-box;
+  border: 0 solid #e5e7eb;
+}
+
+/* Scrollbar Styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #5b6075 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+  display: none;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #5b6075;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5b6075;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+/* Custom Utility Classes matching user request */
+@layer utilities {
+  .bg-backgroundSecondary {
+    --tw-bg-opacity: 1;
+    background-color: rgb(var(--background-secondary) / var(--tw-bg-opacity, 1));
+  }
+
+  .border-primaryStroke {
+    --tw-border-opacity: 1;
+    border-color: rgb(var(--primary-stroke) / var(--tw-border-opacity, 1));
+  }
+
+  .text-increase {
+    color: rgb(var(--increase));
+  }
+
+  .text-decrease {
+    color: rgb(var(--decrease));
+  }
+
+  .bg-increase {
+    background-color: rgb(var(--increase));
+  }
+
+  .bg-decrease {
+    background-color: rgb(var(--decrease));
+  }
+}
+
+/* Custom pulse animations */
+@keyframes pulse-up {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 227, 172, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 4px 2px rgba(47, 227, 172, 0.2);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 227, 172, 0);
+  }
+}
+
+@keyframes pulse-down {
+  0% {
+    box-shadow: 0 0 0 0 rgba(236, 57, 122, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 4px 2px rgba(236, 57, 122, 0.2);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 57, 122, 0);
+  }
+}
+
+.animate-pulse-up {
+  animation: pulse-up 0.5s ease-out;
+}
+
+.animate-pulse-down {
+  animation: pulse-down 0.5s ease-out;
+}
+
+/* Ticker Animation for the Footer */
+@keyframes ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 15s linear infinite;
 }
