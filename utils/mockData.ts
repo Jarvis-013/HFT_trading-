@@ -89,3 +89,30 @@ export const getMockTokenById = (id: string): TokenData => {
         badgeIcon: 'SOL'
     };
 };
+
+export interface ChartDataPoint {
+    time: number;
+    price: number;
+    volume: number;
+}
+
+export const generateChartData = (count: number, basePrice: number): ChartDataPoint[] => {
+    const data: ChartDataPoint[] = [];
+    let currentPrice = basePrice;
+    const now = Date.now();
+    const timeStep = 1000; // 1 second intervals
+
+    for (let i = count; i > 0; i--) {
+        // Random walk
+        const change = (Math.random() - 0.48) * (basePrice * 0.005); // Slight upward bias
+        currentPrice += change;
+        if (currentPrice < 0.000001) currentPrice = 0.000001;
+
+        data.push({
+            time: now - i * timeStep,
+            price: currentPrice,
+            volume: Math.random() * 1000
+        });
+    }
+    return data;
+};

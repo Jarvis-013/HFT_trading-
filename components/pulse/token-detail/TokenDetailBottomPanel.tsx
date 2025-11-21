@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronUp, LayoutPanelLeft, Zap } from 'lucide-react';
+import { ChevronUp, LayoutPanelLeft, Zap, Eye } from 'lucide-react';
 
 const TokenDetailBottomPanel: React.FC = () => {
     const [activeTab, setActiveTab] = useState('Positions');
-    const tabs = ['Trades', 'Positions', 'Orders', 'Holders (86)', 'Top Traders', 'Dev Tokens (1)'];
+    const tabs = ['Trades', 'Positions', 'Orders', 'Holders (2)', 'Top Traders', 'Dev Tokens (1)'];
 
     return (
         <div className="h-[200px] border-t border-white/5 bg-[--background] flex flex-col">
@@ -26,21 +26,22 @@ const TokenDetailBottomPanel: React.FC = () => {
                     ))}
                 </div>
                 <div className="flex items-center space-x-3 text-[--text-tertiary] text-[11px] px-2">
-                    <div className="flex items-center space-x-1 cursor-pointer hover:text-[--text-primary] transition-colors">
+                    <button className="flex items-center space-x-1 cursor-pointer hover:text-[--text-primary] transition-colors px-2 py-1 hover:bg-white/5 rounded">
+                        <Eye size={12} />
                         <span className="line-through">Show Hidden</span>
-                    </div>
+                    </button>
                     <button className="flex items-center space-x-1.5 bg-[#6366f1]/20 text-[#6366f1] px-2.5 py-1 rounded border border-[#6366f1]/30 hover:bg-[#6366f1]/30 transition-colors">
                         <Zap size={10} />
                         <span className="font-medium">Instant Trade</span>
                     </button>
-                    <div className="flex items-center space-x-1 cursor-pointer hover:text-[--text-primary] transition-colors">
+                    <button className="flex items-center space-x-1 cursor-pointer hover:text-[--text-primary] transition-colors px-2 py-1 hover:bg-white/5 rounded">
                         <LayoutPanelLeft size={12} />
                         <span>Trades Panel</span>
-                    </div>
-                    <div className="flex items-center space-x-1 cursor-pointer hover:text-[--text-primary] transition-colors">
+                    </button>
+                    <button className="flex items-center space-x-1 cursor-pointer hover:text-[--text-primary] transition-colors px-2 py-1 hover:bg-white/5 rounded">
                         <ChevronUp size={12} />
                         <span>USD</span>
-                    </div>
+                    </button>
                 </div>
             </div>
 

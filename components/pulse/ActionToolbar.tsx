@@ -28,20 +28,20 @@ const ActionToolbar: React.FC = memo(() => {
     return (
         <div className="flex flex-col w-full bg-[--background]">
             {/* Top Thin Bar */}
-            <div className="flex items-center px-4 md:px-6 lg:px-8 py-1 border-b border-white/5 text-[--text-secondary]">
-                <button onClick={handleNavClick('settings')} className="hover:text-[--text-primary] transition-colors pr-4 border-r border-white/5">
+            <div className="flex items-center px-4 md:px-6 lg:px-8 py-1 border-b border-white/20 text-[--text-secondary]">
+                <button onClick={handleNavClick('settings')} className="hover:text-[--text-primary] transition-colors pr-4 border-r border-white/20">
                     <Settings size={14} />
                 </button>
-                <button onClick={handleNavClick('favorites')} className="hover:text-[--text-primary] transition-colors px-4 border-r border-white/5">
+                <button onClick={handleNavClick('favorites')} className="hover:text-[--text-primary] transition-colors px-4 border-r border-white/20">
                     <Star size={14} />
                 </button>
-                <button onClick={handleNavClick('activity')} className="hover:text-[--text-primary] transition-colors px-4 border-r border-white/5">
+                <button onClick={handleNavClick('activity')} className="hover:text-[--text-primary] transition-colors px-4 border-r border-white/20">
                     <Activity size={14} />
                 </button>
             </div>
 
             {/* Main Action Bar */}
-            <div className="flex justify-between items-center px-4 md:px-6 lg:px-8 py-3 border-b border-white/5">
+            <div className="flex justify-between items-center px-4 md:px-6 lg:px-8 py-3 border-b border-white/20">
                 {/* Left Side: Title and Icons */}
                 <div className="flex items-center space-x-4">
                     <h1 className="text-xl font-bold text-[--text-primary] cursor-default">Pulse</h1>

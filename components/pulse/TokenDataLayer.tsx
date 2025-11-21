@@ -133,7 +133,7 @@ const TokenDataLayer: React.FC = memo(() => {
                 <main className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-12">
 
                     {/* Desktop (lg: and up): Show all three columns */}
-                    <div className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 col-span-full border border-white/5 rounded-lg overflow-hidden divide-x divide-white/5 bg-[--background]">
+                    <div className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 col-span-full bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden divide-x divide-white/20">
                         {Object.entries(tokensByStatus).map(([status, tokens]) => (
                             <TokenColumn
                                 key={status}
@@ -151,7 +151,7 @@ const TokenDataLayer: React.FC = memo(() => {
                     </div>
 
                     {/* Tablet/Mobile (below lg): Show only the selected tab content */}
-                    <div className="lg:hidden col-span-full">
+                    <div className="lg:hidden col-span-full bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden">
                         <TokenColumn
                             title={selectedTab}
                             tokens={tokensByStatus[selectedTab]}

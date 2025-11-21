@@ -17,18 +17,25 @@ export default function TokenDetailPage({ params }: { params: { id: string } }) 
             <ErrorBoundary>
                 <MainNavbar />
                 <ActionToolbar />
+                <TokenDetailHeader token={token} /> {/* Moved here to keep it on top */}
 
-                <div className="flex-1 flex flex-col min-h-0">
-                    <TokenDetailHeader token={token} />
-
-                    <div className="flex-1 flex min-h-0">
-                        <div className="flex-1 flex flex-col min-w-0">
+                <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-y-auto lg:overflow-hidden">
+                    {/* The content that should scroll/flex */}
+                    <div className="flex-1 flex flex-col lg:flex-row min-h-0">
+                        <div className="flex-1 flex flex-col min-w-0 h-[60vh] lg:h-auto">
                             <div className="flex-1 min-h-0">
                                 <TokenDetailChart token={token} />
                             </div>
-                            <TokenDetailBottomPanel />
+                            <div className="hidden lg:block">
+                                <TokenDetailBottomPanel />
+                            </div>
                         </div>
                         <TokenDetailSidebar token={token} />
+                    </div>
+
+                    {/* Mobile Bottom Panel (if needed to be visible on mobile outside the main flex) */}
+                    <div className="lg:hidden">
+                        <TokenDetailBottomPanel />
                     </div>
                 </div>
             </ErrorBoundary>

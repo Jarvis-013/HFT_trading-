@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, RefreshCw, Zap } from 'lucide-react';
+import { ChevronDown, RefreshCw, Zap, Edit } from 'lucide-react';
 
 interface TokenDetailSidebarProps {
     token: any;
@@ -10,27 +10,64 @@ interface TokenDetailSidebarProps {
 const TokenDetailSidebar: React.FC<TokenDetailSidebarProps> = ({ token }) => {
     const [activeTab, setActiveTab] = useState<'buy' | 'sell'>('buy');
     const [amount, setAmount] = useState('');
+    const [mode, setMode] = useState('Instant');
 
     return (
-        <div className="flex flex-col h-full border-l border-white/5 bg-[#0A0E13] w-[340px]">
+        <div className="flex flex-col h-full border-l border-white/5 bg-[#0A0E13] w-[320px]">
             {/* Top Stats Row */}
-            <div className="grid grid-cols-4 gap-2 p-3 border-b border-white/5 text-[10px] font-mono">
-                <div className="flex flex-col">
-                    <span className="text-[--text-tertiary] text-[9px] mb-0.5">5m Vol</span>
-                    <span className="text-[--text-primary] font-medium">${(token?.volume24h / 20 / 1000).toFixed(1)}K</span>
+            <div className="border-b border-white/5 p-3">
+                <div className="grid grid-cols-4 gap-2 text-[10px] font-mono mb-2">
+                    <div className="flex flex-col">
+                        <span className="text-[--text-tertiary] text-[9px] mb-0.5">5m Vol</span>
+                        <span className="text-[--text-secondary] font-medium text-[11px]">$0</span>
+                    </div>
+                    <div className="flex flex-col">
+                        <span className="text-[--text-tertiary] text-[9px] mb-0.5">Buys</span>
+                        <div className="flex items-center gap-0.5">
+                            <span className="text-[#14F195] font-medium text-[11px]">0</span>
+                            <span className="text-[--text-tertiary] text-[11px]">/</span>
+                            <span className="text-[#14F195] font-medium text-[11px]">$0</span>
+                        </div>
+                    </div>
+                    <div className="flex flex-col">
+                        <span className="text-[--text-tertiary] text-[9px] mb-0.5">Sells</span>
+                        <div className="flex items-center gap-0.5">
+                            <span className="text-[#FF4B4B] font-medium text-[11px]">0</span>
+                            <span className="text-[--text-tertiary] text-[11px]">/</span>
+                            <span className="text-[#FF4B4B] font-medium text-[11px]">$0</span>
+                        </div>
+                    </div>
+                    <div className="flex flex-col text-right">
+                        <span className="text-[--text-tertiary] text-[9px] mb-0.5">Net Vol.</span>
+                        <span className="text-[#14F195] font-medium text-[11px]">+$0</span>
+                    </div>
                 </div>
-                <div className="flex flex-col">
-                    <span className="text-[--text-tertiary] text-[9px] mb-0.5">Buys</span>
-                    <span className="text-[#14F195] font-medium">72 / ${(token?.volume24h / 40 / 1000).toFixed(0)}K</span>
+                {/* Buy/Sell Ratio Bar */}
+                <div className="flex h-0.5 gap-1 rounded-full overflow-hidden">
+                    <div className="flex-1 bg-[#14F195] rounded-l-full"></div>
+                    <div className="flex-1 bg-[#FF4B4B] rounded-r-full"></div>
                 </div>
-                <div className="flex flex-col">
-                    <span className="text-[--text-tertiary] text-[9px] mb-0.5">Sells</span>
-                    <span className="text-[#FF4B4B] font-medium">2 / ${(token?.volume24h / 100).toFixed(0)}</span>
+            </div>
+
+            {/* Wallet & Mode Selector */}
+            <div className="flex items-center justify-between px-3 py-2 border-b border-white/5">
+                <div className="flex items-center gap-2">
+                    <button className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#0F1419] border border-white/5 rounded-full hover:bg-white/5 transition-colors">
+                        <i className="ri-wallet-line text-[14px] text-[--text-tertiary]"></i>
+                        <span className="text-[12px] font-medium text-[--text-secondary]">1</span>
+                        <div className="flex items-center gap-1">
+                            <img src="/images/sol-fill.svg" alt="SOL" className="w-3.5 h-3.5" />
+                            <span className="text-[12px] font-medium text-[--text-secondary]">0</span>
+                        </div>
+                    </button>
+                    <button className="p-1.5 hover:bg-white/5 rounded transition-colors">
+                        <Edit size={14} className="text-[--text-secondary]" />
+                    </button>
                 </div>
-                <div className="flex flex-col text-right">
-                    <span className="text-[--text-tertiary] text-[9px] mb-0.5">Net Vol</span>
-                    <span className="text-[#14F195] font-medium">+${(token?.volume24h / 50 / 1000).toFixed(1)}K</span>
-                </div>
+                <button className="flex items-center gap-1 text-[--text-secondary] hover:text-[--text-primary] transition-colors">
+                    <span className="text-[14px] font-medium">{mode}</span>
+                    <ChevronDown size={14} />
+                </button>
             </div>
 
             {/* Buy/Sell Tabs */}
@@ -39,8 +76,8 @@ const TokenDetailSidebar: React.FC<TokenDetailSidebarProps> = ({ token }) => {
                     <button
                         onClick={() => setActiveTab('buy')}
                         className={`flex-1 py-2 text-center text-[13px] font-bold rounded transition-all ${activeTab === 'buy'
-                                ? 'bg-[#14F195] text-black shadow-lg'
-                                : 'text-[--text-secondary] hover:text-[--text-primary]'
+                            ? 'bg-[#14F195] text-black shadow-lg'
+                            : 'text-[--text-secondary] hover:text-[--text-primary]'
                             }`}
                     >
                         Buy
@@ -48,28 +85,25 @@ const TokenDetailSidebar: React.FC<TokenDetailSidebarProps> = ({ token }) => {
                     <button
                         onClick={() => setActiveTab('sell')}
                         className={`flex-1 py-2 text-center text-[13px] font-bold rounded transition-all ${activeTab === 'sell'
-                                ? 'bg-[#FF4B4B] text-white shadow-lg'
-                                : 'text-[--text-secondary] hover:text-[--text-primary]'
+                            ? 'bg-[#FF4B4B] text-white shadow-lg'
+                            : 'text-[--text-secondary] hover:text-[--text-primary]'
                             }`}
                     >
                         Sell
                     </button>
-                    <button className="p-2 text-[--text-secondary] hover:text-[--text-primary] transition-colors">
-                        <ChevronDown size={14} />
-                    </button>
                 </div>
 
-                {/* Market/Limit/Adv Tabs */}
-                <div className="flex items-center justify-between text-[11px] text-[--text-secondary] mb-3">
-                    <div className="flex space-x-3">
-                        <span className="text-[--text-primary] border-b border-[--text-primary] pb-0.5 font-medium">Market</span>
-                        <span className="hover:text-[--text-primary] cursor-pointer transition-colors">Limit</span>
-                        <span className="hover:text-[--text-primary] cursor-pointer transition-colors">Adv.</span>
-                    </div>
-                    <div className="flex items-center space-x-1 bg-[#0F1419] px-2 py-1 rounded text-[10px]">
-                        <Zap size={9} className="text-[#14F195]" />
-                        <span className="font-mono">1 ≡ 0</span>
-                    </div>
+                {/* Amount Presets */}
+                <div className="flex gap-3 mb-3">
+                    <button className="flex-1 h-9 text-[14px] font-medium rounded bg-[#1A1F26] border border-white/5 text-[--text-secondary] hover:bg-white/5 transition-colors">
+                        0.01
+                    </button>
+                    <button className="flex-1 h-9 text-[14px] font-medium rounded bg-[#1A1F26] border border-white/5 text-[--text-secondary] hover:bg-white/5 transition-colors">
+                        0.1
+                    </button>
+                    <button className="flex-1 h-9 text-[14px] font-medium rounded bg-[#1A1F26] border border-white/5 text-[--text-secondary] hover:bg-white/5 transition-colors">
+                        1
+                    </button>
                 </div>
 
                 {/* Amount Input */}
@@ -107,8 +141,8 @@ const TokenDetailSidebar: React.FC<TokenDetailSidebarProps> = ({ token }) => {
                 {/* Action Button */}
                 <button
                     className={`w-full font-bold py-3.5 rounded-md transition-all text-[14px] ${activeTab === 'buy'
-                            ? 'bg-[#14F195] text-black hover:bg-[#14F195]/90 shadow-[0_0_25px_rgba(20,241,149,0.35)]'
-                            : 'bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 shadow-[0_0_25px_rgba(255,75,75,0.35)]'
+                        ? 'bg-[#14F195] text-black hover:bg-[#14F195]/90 shadow-[0_0_25px_rgba(20,241,149,0.35)]'
+                        : 'bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 shadow-[0_0_25px_rgba(255,75,75,0.35)]'
                         }`}
                 >
                     {activeTab === 'buy' ? `Buy ${token?.symbol}` : `Sell ${token?.symbol}`}
@@ -119,19 +153,31 @@ const TokenDetailSidebar: React.FC<TokenDetailSidebarProps> = ({ token }) => {
             <div className="grid grid-cols-4 gap-2 px-3 py-2.5 border-b border-white/5 text-[10px] text-center">
                 <div>
                     <div className="text-[--text-tertiary] text-[9px] mb-0.5">Bought</div>
-                    <div className="text-[#6366f1] font-bold font-mono">≡ 0</div>
+                    <div className="flex items-center justify-center gap-1">
+                        <img src="/images/sol-fill.svg" alt="SOL" className="w-3.5 h-3.5" />
+                        <div className="text-[#14F195] font-bold font-mono">0</div>
+                    </div>
                 </div>
                 <div>
                     <div className="text-[--text-tertiary] text-[9px] mb-0.5">Sold</div>
-                    <div className="text-[#6366f1] font-bold font-mono">≡ 0</div>
+                    <div className="flex items-center justify-center gap-1">
+                        <img src="/images/sol-fill.svg" alt="SOL" className="w-3.5 h-3.5" />
+                        <div className="text-[#FF4B4B] font-bold font-mono">0</div>
+                    </div>
                 </div>
                 <div>
                     <div className="text-[--text-tertiary] text-[9px] mb-0.5">Holding</div>
-                    <div className="text-[#6366f1] font-bold font-mono">≡ 0</div>
+                    <div className="flex items-center justify-center gap-1">
+                        <img src="/images/sol-fill.svg" alt="SOL" className="w-3.5 h-3.5" />
+                        <div className="text-[--text-secondary] font-bold font-mono">0</div>
+                    </div>
                 </div>
                 <div>
                     <div className="text-[--text-tertiary] text-[9px] mb-0.5">PnL</div>
-                    <div className="text-[#14F195] font-bold text-[10px]">+0 (+0%)</div>
+                    <div className="flex items-center justify-center gap-1">
+                        <img src="/images/sol-fill.svg" alt="SOL" className="w-3.5 h-3.5" />
+                        <div className="text-[#14F195] font-bold text-[10px]">+0</div>
+                    </div>
                 </div>
             </div>
 

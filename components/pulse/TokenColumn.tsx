@@ -68,7 +68,7 @@ const TokenColumn: React.FC<TokenColumnProps> = memo(({
         <div className="flex flex-col w-full min-w-0 h-full bg-[--background]">
 
             {/* Column Header (Visible on full layout) */}
-            <div className="hidden lg:flex justify-between items-center text-[--text-primary] px-4 py-3 border-b border-white/5 bg-[--background-secondary]">
+            <div className="hidden lg:flex justify-between items-center text-[--text-primary] px-4 py-3 border-b border-white/20 bg-[--background-secondary]">
                 <h2 className="text-sm font-semibold">{title}</h2>
                 <div className="flex items-center space-x-4">
                     {/* Lightning Icon + Count */}
@@ -93,31 +93,30 @@ const TokenColumn: React.FC<TokenColumnProps> = memo(({
             </div>
 
             {/* Content Area: Card List (Scrollable Slider) */}
-            <div className="flex flex-col space-y-3 h-[calc(100vh-180px)] overflow-y-auto p-3 custom-scrollbar">
-                {error && (
-                    <div className="bg-[rgb(242,84,97,0.1)] text-[--primary-red] flex items-center justify-center p-4 rounded-lg">
-                        <X size={20} className="mr-2" /> {error}
-                    </div>
-                )}
-
+            {/* Token Cards List - Compact & Scrollable */}
+            <div className="overflow-y-auto space-y-2 p-2 max-h-[600px] scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
                 {isLoading ? (
-                    // Skeleton/Shimmer Loading
-                    <div className="space-y-3">
-                        {[...Array(5)].map((_, i) => <SkeletonCard key={i} />)}
+                    Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={i} />)
+                ) : error ? (
+                    <div className="text-center py-8 text-[--decrease]">
+                        <X size={32} className="mx-auto mb-2" />
+                        <p className="text-sm">{error}</p>
+                    </div>
+                ) : sortedTokens.length === 0 ? (
+                    <div className="text-center py-8 text-[--text-tertiary]">
+                        <AlignJustify size={32} className="mx-auto mb-2" />
+                        <p className="text-sm">No tokens in this category</p>
                     </div>
                 ) : (
-                    // Data Cards
-                    <div className="space-y-3 pb-4">
-                        {sortedTokens.map(token => (
-                            <TokenCard
-                                key={token.id}
-                                token={token}
-                                onAIDeepDive={onAIDeepDive}
-                                onTTSPredict={onTTSPredict}
-                                isTTSSpeaking={isTTSSpeaking}
-                            />
-                        ))}
-                    </div>
+                    sortedTokens.map((token) => (
+                        <TokenCard
+                            key={token.id}
+                            token={token}
+                            onAIDeepDive={onAIDeepDive}
+                            onTTSPredict={onTTSPredict}
+                            isTTSSpeaking={isTTSSpeaking}
+                        />
+                    ))
                 )}
             </div>
         </div>

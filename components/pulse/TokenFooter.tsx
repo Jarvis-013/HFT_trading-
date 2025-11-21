@@ -18,7 +18,7 @@ const TokenFooter: React.FC = memo(() => {
     ], []);
 
     return (
-        <footer className="w-full border-t border-white/5 bg-[--background-secondary] h-10 flex items-center justify-between px-4 md:px-6 lg:px-8 sticky bottom-0 z-40">
+        <footer className="w-full border-t border-white/20 bg-[--background-secondary] h-10 flex items-center justify-between px-4 md:px-6 lg:px-8 sticky bottom-0 z-40">
 
             {/* Left Side: Preset/Wallet/Social Buttons */}
             <div className='flex items-center space-x-3'>

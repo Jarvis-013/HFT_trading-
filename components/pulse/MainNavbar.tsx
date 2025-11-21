@@ -13,7 +13,7 @@ const MainNavbar: React.FC = memo(() => {
     const handleNavClick = useDisabledNavigation();
 
     return (
-        <nav className="flex justify-between items-center py-3 px-4 md:px-6 lg:px-8 border-b border-white/5 sticky top-0 bg-[--background] z-40">
+        <nav className="flex justify-between items-center py-3 px-4 md:px-6 lg:px-8 border-b border-white/20 sticky top-0 bg-[--background] z-40">
             <div className="flex items-center space-x-4 text-sm font-medium flex-1 min-w-0">
                 {/* Logo/Title */}
                 <button onClick={handleNavClick('/')} className="text-xl font-bold text-[--primary-color] hover:opacity-80 transition-opacity">▲</button>
