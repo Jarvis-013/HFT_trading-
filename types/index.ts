@@ -32,6 +32,7 @@ export interface TokenData {
     sniperScore: number; // Icon: Target
     liquidityLock: number; // Icon: Lock
     clusterScore: number; // Icon: Honeycomb
+    liquidity?: number; // Total liquidity value
     websiteUrl: string;
     twitterUrl: string;
     externalLink: string;

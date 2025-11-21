@@ -71,6 +71,9 @@ const ActionToolbar: React.FC = memo(() => {
                         <ChevronDown size={14} />
                     </button>
 
+                    {/* Vertical Separator */}
+                    <div className="h-6 w-px bg-white/20"></div>
+
                     {/* Icons Group */}
                     <div className="flex items-center space-x-3 px-2">
                         <button onClick={handleNavClick('bookmarks')} className="hover:text-[--text-primary] transition-colors">

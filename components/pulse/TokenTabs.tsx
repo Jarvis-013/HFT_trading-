@@ -8,14 +8,14 @@ const TokenTabs: React.FC<TokenTabsProps> = memo(({ currentTab, onSelectTab }) =
     const tabs: TokenStatus[] = ['New Pairs', 'Final Stretch', 'Migrated'];
 
     return (
-        <div className="lg:hidden flex justify-start items-center space-x-4 border-b border-white/20 mb-6 px-4 md:px-6 lg:px-8 -mx-4 md:-mx-6 lg:-mx-8">
+        <div className="lg:hidden flex items-center gap-2 p-3 border-b border-white/10 bg-white/5">
             {tabs.map(tab => (
                 <button
                     key={tab}
                     onClick={() => onSelectTab(tab)}
-                    className={`pb-3 text-base font-semibold transition-colors duration-200 ${tab === currentTab
-                        ? 'text-[--text-primary] border-b-2 border-[--primary-color]'
-                        : 'text-[--text-tertiary] hover:text-[--text-secondary]'
+                    className={`px-4 py-2 text-sm font-bold rounded-lg transition-all duration-200 ${tab === currentTab
+                        ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.3)]'
+                        : 'text-[--text-secondary] hover:text-white hover:bg-white/5'
                         }`}
                 >
                     {tab}

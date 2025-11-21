@@ -126,14 +126,11 @@ const TokenDataLayer: React.FC = memo(() => {
             {/* Main Content Area */}
             <div className='px-4 md:px-6 lg:px-8 flex-1'>
 
-                {/* Tabs for Tablet/Mobile View */}
-                <TokenTabs currentTab={selectedTab} onSelectTab={setSelectedTab} />
-
                 {/* Main Content Grid */}
                 <main className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-12">
 
                     {/* Desktop (lg: and up): Show all three columns */}
-                    <div className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 col-span-full bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden divide-x divide-white/20">
+                    <div className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 col-span-full bg-white/5 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden divide-x divide-white/20">
                         {Object.entries(tokensByStatus).map(([status, tokens]) => (
                             <TokenColumn
                                 key={status}
@@ -151,18 +148,21 @@ const TokenDataLayer: React.FC = memo(() => {
                     </div>
 
                     {/* Tablet/Mobile (below lg): Show only the selected tab content */}
-                    <div className="lg:hidden col-span-full bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden">
-                        <TokenColumn
-                            title={selectedTab}
-                            tokens={tokensByStatus[selectedTab]}
-                            sortState={globalSortState}
-                            onSort={handleSort}
-                            isLoading={isLoading}
-                            error={error}
-                            onAIDeepDive={handleAIDeepDive}
-                            onTTSPredict={handleTTSPredict}
-                            isTTSSpeaking={isTTSSpeaking}
-                        />
+                    <div className="lg:hidden col-span-full bg-white/5 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden flex flex-col h-[600px]">
+                        <TokenTabs currentTab={selectedTab} onSelectTab={setSelectedTab} />
+                        <div className="flex-1 overflow-hidden">
+                            <TokenColumn
+                                title={selectedTab}
+                                tokens={tokensByStatus[selectedTab]}
+                                sortState={globalSortState}
+                                onSort={handleSort}
+                                isLoading={isLoading}
+                                error={error}
+                                onAIDeepDive={handleAIDeepDive}
+                                onTTSPredict={handleTTSPredict}
+                                isTTSSpeaking={isTTSSpeaking}
+                            />
+                        </div>
                     </div>
                 </main>
             </div>
